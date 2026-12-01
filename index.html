@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitare Pet Club Hotel — v2</title>
+<meta name="description" content="Habitare Pet Club Hotel — hotel e daycare para cães em Vila Velha/ES. O segundo lar que ele merece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: acolhedor, confiável, alegre — fiel ao protótipo da Habitare
+IDEA: um "segundo lar" — o site é a recepção do hotel
+PICTURE: foto do golden no gramado ocupando a primeira tela
+COLOUR and TYPE: base clara; marinho só em Galeria, Preços e rodapé; turquesa como acento. Fredoka (títulos) + Nunito
+LAYOUT: v2 — menos troca de fundo, dois raios (16/40), CTA repetido depois dos preços
+*/
+:root{
+  color-scheme:light;
+  --navy:#001a33; --petroleo:#00869a; --turq:#02ada7; --claro:#fbffff; --rot:#0b5f6b;
+  --wrap:1160px; --header:84px; --tint:#e8f6f6; --r1:16px; --r2:40px;
+  --title:Fredoka,'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 Nunito,system-ui,sans-serif;color:var(--navy);background:var(--claro);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(var(--wrap),100% - 2*max(5vw,20px));margin-inline:auto}
+section{padding:clamp(64px,9vw,110px) 0}
+.h2{font-family:var(--title);font-weight:600;font-size:clamp(34px,4.4vw,48px);line-height:1.05;margin:0 0 clamp(32px,5vw,56px);text-align:center;text-wrap:balance}
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l18 9-7.6 1.9L10.6 22z' fill='%2302ada7' stroke='%23001a33' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
+a,button,.plan,.tour-card,.dots button,summary{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg fill='%2302ada7' stroke='%23001a33' stroke-width='1.6'%3E%3Cellipse cx='10' cy='7.5' rx='2.7' ry='3.5'/%3E%3Cellipse cx='19' cy='7.5' rx='2.7' ry='3.5'/%3E%3Cellipse cx='4.8' cy='14' rx='2.4' ry='3.1'/%3E%3Cellipse cx='24.2' cy='14' rx='2.4' ry='3.1'/%3E%3Cpath d='M14.5 13c4 0 8.5 5.6 8.5 9.2 0 3-3 3.8-8.5 3.8S6 25.2 6 22.2C6 18.6 10.5 13 14.5 13z'/%3E%3C/g%3E%3C/svg%3E") 14 6,pointer}
+::selection{background:var(--turq);color:var(--navy)}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px;border-radius:8px}
+
+/* ---------- HEADER ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,box-shadow .3s,padding .3s;padding:28px 0}
+.top.solid{background:rgba(0,26,51,.96);box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 0;backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1320px,100% - 2*max(4vw,20px))}
+.logo img{height:clamp(72px,7vw,96px);width:auto;transition:height .3s}
+.top.solid .logo img{height:64px}
+.nav{display:flex;gap:clamp(10px,1.3vw,22px);flex-wrap:wrap;justify-content:flex-end}
+.nav a{text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;padding:6px 0;position:relative;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--turq);transform:scaleX(0);transition:transform .25s}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;padding:8px}
+.burger span{display:block;height:3px;background:#fff;border-radius:2px;margin:6px 0;transition:transform .3s,opacity .3s}
+.menu-open .burger span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;isolation:isolate;min-height:max(560px,100svh);display:grid;place-items:center;padding:calc(var(--header) + 40px) 0 80px;background:#3d7a2a url(img/hero.webp) center/cover no-repeat;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,51,.62) 0%,rgba(0,26,51,.28) 38%,rgba(0,26,51,0) 62%),linear-gradient(0deg,rgba(0,26,51,.6) 0%,rgba(0,26,51,.25) 22%,rgba(0,26,51,0) 40%)}
+.hero-in{transform:translateY(-12vh)}
+.hero .sub{color:#fff;font-weight:700;font-size:clamp(17px,1.6vw,20px);margin:-18px 0 30px}
+.hero h1{color:#fff;text-shadow:0 2px 18px rgba(0,26,51,.45),0 1px 3px rgba(0,26,51,.3);font-family:var(--title);font-weight:700;font-size:clamp(40px,5.2vw,66px);line-height:1.05;margin:0 0 34px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:var(--turq);text-decoration:none;font-weight:800;font-size:clamp(16px,1.4vw,18px);padding:13px 28px;border-radius:999px;box-shadow:0 6px 18px rgba(0,26,51,.25);transition:transform .2s,background .2s}
+.btn{transition:transform .3s cubic-bezier(.34,1.7,.64,1),background .2s,box-shadow .3s}
+.btn:hover{transform:scale(1.1);box-shadow:0 14px 30px -6px rgba(0,26,51,.45)}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:#00284d}
+.btn.alt{background:var(--turq);color:var(--navy)}.btn.alt:hover{background:#19c2bc}
+.cta{text-align:center;margin-top:56px}.cta p{margin:0 0 18px;font-size:18px;font-weight:700}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;right:clamp(16px,4vw,52px);bottom:clamp(16px,4vw,44px);z-index:40;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;color:#fff;transition:background .3s,transform .2s,box-shadow .3s}
+.zap svg{width:52px;height:52px;stroke-width:1.6}
+.zap.solid{background:var(--petroleo);box-shadow:0 8px 22px rgba(0,26,51,.35)}
+.zap.solid svg{width:36px;height:36px}
+.zap:hover{transform:scale(1.07)}
+
+/* ---------- QUEM SOMOS ---------- */
+.sobre{background:var(--claro);position:relative;overflow:hidden;display:grid;grid-template-columns:max(5vw,20px,(100% - var(--wrap))/2) minmax(0,1fr) clamp(32px,4vw,72px) clamp(280px,30vw,480px);align-items:center}
+.sobre .wrap{grid-column:2;grid-row:1;width:auto;margin:0}
+.sobre .txt{max-width:none;position:relative;z-index:1}
+.sobre h2{color:var(--navy);text-align:left;margin-bottom:28px}
+.sobre p{font-size:18px;margin:0 0 22px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:34px 0;list-style:none;padding:0}
+.feat{background:var(--navy);color:#fff;border-radius:var(--r1);padding:16px 12px 18px;text-align:center;transition:transform .25s}
+.feat:hover{transform:translateY(-4px)}
+.feat svg{font-size:30px;color:var(--turq);stroke-width:1.6}
+.feat b{display:block;font-family:var(--title);font-size:16px;font-weight:600;line-height:1.2;margin:6px 0 10px}
+.feat{display:flex;flex-direction:column;align-items:center}
+.feat span{display:block;font-size:13.5px;line-height:1.4;text-align:center;text-wrap:balance;opacity:.92}
+.sobre-foto-m{display:none}
+.sobre-foto{grid-column:4;grid-row:1;width:100%;height:auto}
+
+/* ---------- SERVIÇOS ---------- */
+.servicos{background:var(--tint)}
+.servicos .h2{color:var(--navy)}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,60px);max-width:1000px;margin:0 auto}
+.serv{background:var(--navy);color:#fff;border-radius:var(--r2);padding:40px clamp(26px,4vw,52px) 46px;text-align:center}
+.serv img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 14px}
+.serv h3{font-family:var(--title);font-size:28px;font-weight:600;margin:0 0 12px}
+.serv p{font-size:16px;text-align:left;margin:0 0 16px}
+
+/* ---------- carrosséis ---------- */
+.car{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,4vw,56px)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center}
+.arrow{--ch:var(--navy);background:none;border:0;padding:0;width:56px;height:56px;display:grid;place-items:center;color:var(--turq);transition:transform .3s cubic-bezier(.34,1.7,.64,1),opacity .2s}
+.arrow svg{width:100%;height:100%}
+.arrow.prev svg{transform:scaleX(-1)}
+.arrow:hover{transform:scale(1.15)}
+.arrow:active{transform:scale(.95)}
+.depo .arrow,.faq .arrow{--ch:#fff}
+.arrow:disabled{opacity:.3;cursor:default;transform:none}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.dots button{color:inherit;width:10px;height:10px;padding:0;border:0;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .2s,width .2s}
+.dots button.on{opacity:1;width:26px;border-radius:6px}
+.solo .arrow,.solo + .dots{visibility:hidden}
+
+/* ---------- GALERIA ---------- */
+.galeria{background:var(--navy)}
+.galeria .h2{color:var(--turq)}
+.galeria .track{gap:20px}
+.galeria .slide{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
+.galeria .slide img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r2);background:#0b2a45}
+.galeria .dots{color:var(--turq)}
+.galeria .car{max-width:1240px;margin-inline:auto}
+.depo .car{max-width:1040px;margin-inline:auto}
+
+/* ---------- ROTINA ---------- */
+.rotina{background:var(--claro);color:var(--navy)}
+.tl-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,460px));justify-content:center;column-gap:clamp(40px,7vw,110px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:76px 42px minmax(0,1fr);column-gap:10px;position:relative;min-height:66px}
+.tl li:last-child::before{display:none}
+.tl li::before{content:"";position:absolute;left:calc(76px + 10px + 19px);top:21px;bottom:-21px;width:4px;background:var(--turq);border-radius:2px}
+.tl .h{font-family:var(--title);font-weight:600;font-size:21px;color:var(--petroleo);white-space:nowrap;padding-top:6px}
+.tl .ic{position:relative;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--turq);display:grid;place-items:center;font-size:22px}
+.tl .ic svg{stroke-width:1.7}
+.tl .t{padding:8px 0 16px}
+.tl .t > h3{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px;color:var(--rot);margin:0}
+.tl .t > h3 button{flex:1}
+.tl button{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start;width:100%}
+.tl button svg{margin-top:3px}
+.tl button svg{font-size:17px;transition:transform .3s}
+.tl button[aria-expanded=false] svg{transform:rotate(-90deg)}
+.tl .d{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s}
+.tl .d.closed{grid-template-rows:0fr}
+.tl .d p{padding-top:0}.tl .d:not(.closed) p{padding-top:4px}
+.tl .d p{overflow:hidden;min-height:0;margin:0;font-size:14.5px;font-weight:400;line-height:1.4;color:var(--navy)}
+.tl li.reveal{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+.tl li.reveal.in{opacity:1;transform:none}
+
+/* ---------- DEPOIMENTOS ---------- */
+.depo{background:var(--claro)}
+.depo .arrow,.depo .dots{color:var(--navy)}
+.quote{background:var(--navy);color:#fff;border-radius:var(--r2);padding:clamp(40px,5vw,48px) clamp(34px,8vw,80px);width:100%;max-width:820px;margin:0}
+.stars{display:flex;gap:3px;color:var(--turq);font-size:19px;margin-bottom:22px}
+.stars svg{fill:currentColor}
+.quote blockquote{margin:0;font-style:italic;font-size:19px;line-height:1.5}
+.quote figcaption{margin-top:28px;padding-top:16px;border-top:2px solid var(--petroleo);width:fit-content;min-width:52px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;border-image:linear-gradient(90deg,var(--petroleo) 50px,transparent 50px) 1}
+.quote figcaption svg{font-size:26px;color:var(--turq);stroke-width:1.6}
+.quote figcaption small{display:block;font-weight:500;font-size:12px;color:var(--turq)}
+
+/* ---------- PREÇOS ---------- */
+.precos{background:var(--navy);color:#fff}
+.precos .h2{color:#fff}
+.cat{display:flex;align-items:center;gap:12px;font-family:var(--title);font-size:clamp(24px,2.8vw,32px);font-weight:600;margin:0 0 28px}
+.cat span{width:46px;height:46px;border-radius:50%;background:var(--petroleo);display:grid;place-items:center;font-size:25px;color:#fff}
+.cat span svg{stroke-width:1.6}
+.precos .wrap{max-width:1080px}
+.plans{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0 0 64px}
+.plans>li{display:flex}
+.plan{flex:1;position:relative;background:#fff;border-radius:var(--r2);text-align:center;color:var(--navy);text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:4px;border:3px solid transparent;transition:transform .2s,border-color .2s}
+.plan:hover{transform:translateY(-4px);border-color:rgba(2,173,167,.5)}
+.plan.best{border-color:var(--turq);box-shadow:0 0 0 3px rgba(2,173,167,.25)}
+.plan small{font-size:15px}
+.plan strong{font-family:var(--title);font-size:clamp(24px,2.4vw,30px);font-weight:600;white-space:nowrap}
+.plan strong em{font-style:normal;font-size:.55em;font-weight:800}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--turq);color:var(--navy);font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.hotel li{grid-column:span 5;height:130px}
+.day li{grid-column:span 2;height:138px}.day .plan{border-radius:var(--r2)}
+.day .plan strong{font-size:24px}
+.plans.day{margin-bottom:0}
+
+/* ---------- FAQ + CONTATOS ---------- */
+.fim{background:var(--claro);padding-bottom:0}
+.fim .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:auto auto auto;column-gap:clamp(40px,6vw,90px);align-items:start}
+.faq,.contatos{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.contatos ul{align-self:center}
+.fim .h2{align-self:end}
+.faq .car{gap:16px}
+.faq .arrow{width:48px;height:48px}
+.faq .dots,.faq .arrow{color:var(--petroleo)}
+.qa{background:var(--petroleo);color:#fff;border-radius:var(--r2);padding:32px clamp(26px,3vw,32px);width:100%;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.qa h3{margin:0 0 16px;padding-bottom:16px;border-bottom:2px solid rgba(255,255,255,.28);color:var(--navy);font-family:var(--title);font-weight:600;font-size:20px;line-height:1.3}
+.qa p{margin:0;font-size:15px;color:#f2fbfb;line-height:1.45}
+.contatos ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.contatos a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:16px;overflow-wrap:anywhere}
+.contatos a:hover span{text-decoration:underline;text-decoration-color:var(--turq)}
+.contatos svg{font-size:34px;color:var(--petroleo);stroke-width:1.5}
+.fim .h2{margin-bottom:44px}
+footer{display:grid;place-items:center;gap:14px;margin-top:clamp(64px,9vw,110px);padding:48px 20px 40px;background:var(--navy);color:#fff;text-align:center;font-size:13px}
+footer img{height:clamp(72px,6vw,88px);width:auto}
+
+
+/* ---------- APP ---------- */
+.app{background:var(--tint)}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.app .h2{text-align:left;margin-bottom:18px}
+.app .lead{font-size:18px;margin:0 0 32px;max-width:520px}
+.app ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.app li{display:flex;align-items:center;gap:16px;font-weight:700;font-size:17px}
+.app li span{width:48px;height:48px;border-radius:var(--r1);background:var(--navy);color:var(--turq);display:grid;place-items:center;font-size:22px;flex:none}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;font-size:14px;color:#2b4a63}
+.mock{position:relative;display:grid;place-items:center;padding:20px 0}
+.mock::before{content:"";position:absolute;width:min(420px,88%);aspect-ratio:1;border-radius:50%;background:var(--turq);opacity:.18}
+.phone{position:relative;width:min(290px,78vw);aspect-ratio:9/18.5;background:var(--navy);border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,26,51,.45)}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:var(--navy);z-index:2}
+.scr{height:100%;border-radius:34px;background:#f3f8f8;overflow:hidden;display:flex;flex-direction:column}
+.scr-top{background:var(--petroleo);color:#fff;padding:44px 16px 14px}
+.scr-top small{display:block;opacity:.85;font-size:11px}
+.scr-top b{font-family:var(--title);font-weight:600;font-size:19px}
+.feed{padding:12px;display:grid;gap:10px;overflow:hidden}
+.post{background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 8px rgba(0,26,51,.08);font-size:11px;line-height:1.35}
+.post img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:6px}
+.post .meta{display:flex;justify-content:space-between;color:#5b7385;font-size:10px}
+.post .vid{position:relative}
+.post .vid::after{content:"";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(0,26,51,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18px no-repeat}
+.rep b{display:block;font-size:11.5px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:6px;margin-top:4px;font-size:10px}
+.bar i{height:6px;border-radius:3px;background:#dcebeb;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--turq);border-radius:3px}
+.notif{z-index:3;position:absolute;right:max(0px,calc(50% - 250px));top:16%;background:#fff;border-radius:var(--r1);padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px -8px rgba(0,26,51,.35);font-size:13px;line-height:1.3;max-width:210px;animation:pop 4s ease-in-out infinite}
+.notif span{width:34px;height:34px;border-radius:50%;background:var(--turq);color:var(--navy);display:grid;place-items:center;font-size:17px;flex:none}
+@keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- TOUR ---------- */
+.tour{background:var(--tint);padding-bottom:0}
+.tour-card{text-decoration:none;position:relative;display:grid;place-items:center;min-height:clamp(320px,38vw,460px);border-radius:var(--r2);overflow:hidden;text-align:center;color:#fff;padding:40px 24px;isolation:isolate}
+.tour-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.tour-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,26,51,.82),rgba(0,26,51,.45))}
+.tour-card:hover img{transform:scale(1.03)}
+.tour-card .btn:hover{transform:scale(1.12)}
+.tour-card .ico360{width:72px;height:72px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;margin:0 auto 18px;font-size:34px;color:var(--turq)}
+.tour-card h2{font-family:var(--title);font-weight:600;font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 12px}
+.tour-card p{font-size:18px;margin:0 auto 26px;max-width:520px}
+.fim{padding-bottom:clamp(64px,9vw,110px)}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:1100px){
+  .nav{display:none}
+  .burger{display:block}
+  .menu-open .nav{display:flex;position:fixed;inset:0;z-index:-1;background:var(--navy);flex-direction:column;justify-content:center;align-items:center;gap:22px;flex-wrap:nowrap}
+  .menu-open .nav a{font-size:20px;text-shadow:none}
+  .menu-open .top{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .menu-open .nav{height:100dvh}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .fim .grid{grid-template-columns:minmax(0,1fr)}
+  .faq,.contatos{display:block}
+  .contatos{margin-top:64px}
+}
+@media (max-width:900px){
+  .app .wrap{grid-template-columns:minmax(0,1fr)}
+  .notif{right:0}
+}
+@media (max-width:700px){
+  .app .h2{text-align:center}
+  .app .lead{text-align:center;margin-inline:auto}
+  .stores{justify-content:center}
+  .notif{top:98px;right:0;font-size:10.5px;max-width:138px;padding:6px 9px;gap:7px;border-radius:12px}
+  .notif span{width:24px;height:24px;font-size:13px}
+  .mock::before{width:94%;opacity:.28}
+  .phone{width:min(250px,66vw)}
+
+  .hero{background-position:70% center;align-items:end;padding-bottom:18vh}
+  .hero::before{background:linear-gradient(0deg,rgba(0,26,51,.7) 0%,rgba(0,26,51,.35) 40%,rgba(0,26,51,0) 65%),linear-gradient(180deg,rgba(0,26,51,.55),rgba(0,26,51,0) 24%)}
+  .hero .sub{margin:-20px 0 26px}
+  .hero-in{transform:none}
+  .sobre p{font-size:16px}
+  .sobre{display:block}
+  .sobre .wrap{width:min(var(--wrap),100% - 2*max(5vw,20px));margin-inline:auto}
+  .sobre-foto{display:none}
+  .feats-row{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;gap:14px;margin:30px calc(-1*max(5vw,20px)) 30px 0}
+  .feats{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;max-width:none;margin:0;gap:12px}
+  .feat{padding:14px 10px;justify-content:center}
+  .feat svg{font-size:25px}
+  .feat b{font-size:13px;margin:4px 0 6px}
+  .feat span{font-size:11.5px;line-height:1.3}
+  .sobre-foto-m{display:block;width:100%;height:auto;justify-self:end}
+  .cards2{grid-template-columns:minmax(0,1fr);max-width:340px}
+  .galeria .track{gap:0}
+  .galeria .slide{flex:0 0 100%}
+  .galeria .slide img{aspect-ratio:4/5}
+  .car{display:block;position:relative}
+  .car .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:50px;height:50px}
+  .car .arrow:hover,.car .arrow:active{transform:translateY(-50%)}
+  .car .prev{left:-6px}.car .next{right:-6px}
+  .slide{padding-inline:46px}
+  .contatos ul{padding-inline:46px}
+  .car .arrow{width:38px;height:38px}
+  .car .prev{left:0}.car .next{right:0}
+  .quote{padding:40px 26px}
+  .tl li{grid-template-columns:72px 42px minmax(0,1fr)}
+  .tl-wrap{grid-template-columns:minmax(0,1fr)}
+  .tl:first-child li:last-child::before{display:block}
+  .tl li::before{left:calc(72px + 10px + 19px)}
+  .tl .h{font-size:19px}
+  .plans{gap:14px}
+  .hotel li{height:104px}.hotel .plan{border-radius:var(--r2)}
+  .hotel .plan small{font-size:13px}
+  .hotel .plan strong{font-size:22px}
+  .plans.day{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .day li:nth-child(4){grid-column:2 / span 2}
+  .day li{height:120px}
+  .badge{font-size:9px;padding:3px 7px;gap:3px}.day .plan{border-radius:var(--r1)}
+  .day .plan small{font-size:12.5px}
+  .day .plan strong{font-size:18px}
+  .cat{font-size:24px}.cat span{width:34px;height:34px;font-size:18px}
+}
+@media (max-width:420px){
+  .day .plan strong{font-size:16px}
+  .plans.day{gap:10px}.day li{height:112px}.day .plan small{font-size:11.5px}
+  .tl .h{font-size:17px}
+  .tl li{grid-template-columns:62px 42px minmax(0,1fr)}
+  .tl li::before{left:calc(62px + 10px + 19px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html,.track{scroll-behavior:auto}
+  *{transition:none!important}
+  .tl li.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ÍCONES (SVG sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></symbol>
+  <symbol id="i-dog" viewBox="0 0 24 24"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M2 11h20"/><path d="M3 11a9 8 0 0 0 18 0"/><path d="M8 20h8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 24 24"><path d="M9 3h6v4H9z"/><path d="M15 4h3l2 2"/><path d="M9 7 7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l-2-4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="1"/><path d="m2 5 10 8 10-8M2 19l7-7m13 7-7-7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m14 16-4-4 4-4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 4 4-4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M12 2a4 10 0 0 1 0 20"/><path d="M12 2a4 10 0 0 0 0 20"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Habitare Pet Club Hotel — início"><img src="img/logo.png" alt="Habitare Pet Club Hotel — Bem-estar animal"></a>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#rotina">Rotina</a>
+      <a href="#app">App</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#precos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contatos">Contatos</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-in wrap">
+    <h1>O segundo lar que ele merece</h1>
+    <p class="sub">Hotel e daycare para cães em Vila Velha/ES</p>
+    <a class="btn js-zap" data-msg="Olá! Vim pelo site e quero garantir um dia gratuito para o meu cão 🐶" href="#">Garantir um dia gratuito</a>
+  </div>
+</section>
+
+<section class="sobre" id="quem-somos">
+  <img class="sobre-foto" src="img/sobre.webp" alt="Cão Bernese sorrindo para a câmera" loading="lazy">
+  <div class="wrap">
+    <div class="txt">
+      <h2 class="h2">Quem somos?</h2>
+      <p>A Habitare Pet Club Hotel nasceu do amor incondicional pelos animais e da certeza de que todo pet merece cuidado, segurança e carinho, mesmo longe de casa.</p>
+      <p>Somos mais do que um hotel para cães: somos um espaço pensado para o bem-estar físico e emocional do seu melhor amigo, onde cada detalhe foi planejado para que ele se sinta acolhido, feliz e em boa companhia.</p>
+      <div class="feats-row">
+      <ul class="feats">
+        <li class="feat"><svg class="i"><use href="#i-heart"/></svg><b>Cuidado com amor</b><span>Tratamos cada pet como único, com atenção, afeto e responsabilidade.</span></li>
+        <li class="feat"><svg class="i"><use href="#i-shield"/></svg><b>Segurança total</b><span>Estrutura segura, monitoramento e equipe treinada para todos os momentos.</span></li>
+        <li class="feat"><svg class="i"><use href="#i-paw"/></svg><b>Bem-estar animal</b><span>Rotinas pensadas para estimular o corpo e a mente do seu cão.</span></li>
+        <li class="feat"><svg class="i"><use href="#i-home"/></svg><b>Segundo lar</b><span>Um ambiente aconchegante onde ele dorme bem, brinca e faz amizades.</span></li>
+      </ul>
+      <img class="sobre-foto-m" src="img/sobre.webp" alt="" loading="lazy">
+      </div>
+      <p>Acreditamos que tutores felizes são aqueles que partem tranquilos, sabendo que seus companheiros estão em boas mãos. Na Habitare, você encontra muito mais do que hospedagem, encontra confiança, transparência e uma equipe apaixonada por animais.</p>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <h2 class="h2">Serviços</h2>
+    <div class="cards2">
+      <article class="serv">
+        <img src="img/hotel.webp" alt="Spitz deitado numa caminha" loading="lazy">
+        <h3>Hotel</h3>
+        <p>Para quando você precisa viajar ou se ausentar por mais tempo e quer ter a certeza de que seu pet está bem cuidado.</p>
+        <p>Em um ambiente seguro e confortável, ele recebe toda a atenção que merece, mantém sua rotina e nunca fica sozinho.</p>
+      </article>
+      <article class="serv">
+        <img src="img/daycare.webp" alt="Cão brincando de barriga para cima na grama" loading="lazy">
+        <h3>Daycare</h3>
+        <p>Para quando você precisar estar fora, mas quiser ter a certeza de que ele está bem.</p>
+        <p>Aqui, seu cão encontra companhia, atividades e muito cuidado em um ambiente preparado para o seu bem-estar. Assim, ele aproveita o dia ao máximo enquanto você cuida da sua rotina.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <h2 class="h2">Galeria</h2>
+    <!-- Para adicionar fotos: copie um <div class="slide"> e troque a imagem -->
+    <div class="car" data-car>
+      <button class="arrow prev" aria-label="Foto anterior"><svg class="i"><use href="#i-left"/></svg></button>
+      <div class="track" tabindex="0" aria-label="Fotos da Habitare">
+        <div class="slide"><img src="img/gal-1.webp" alt="Cinco cães sorrindo na área externa, com casinhas de madeira e muro colorido" loading="lazy" style="object-position:50% 72%"></div>
+        <div class="slide"><img src="img/gal-2.webp" alt="Cão pulando no jato de água da piscina" loading="lazy"></div>
+        <div class="slide"><img src="img/gal-3.webp" alt="Vista do alto da área de brincadeiras com gramado e brinquedos" loading="lazy"></div>
+        <div class="slide"><img src="img/gal-4.webp" alt="Dois spitz alemães sorrindo para a câmera" loading="lazy" style="object-position:70% 60%"></div>
+        <div class="slide"><img src="img/gal-5.webp" alt="Área coberta com escorregador e brinquedos" loading="lazy"></div>
+        <div class="slide"><img src="img/gal-6.webp" alt="Spitz preto e branco com a língua de fora" loading="lazy"></div>
+        <div class="slide"><img src="img/gal-7.webp" alt="Dois spitz sorrindo no brinquedo colorido do playground" loading="lazy"></div>
+      </div>
+      <button class="arrow next" aria-label="Próxima foto"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<section class="rotina" id="rotina">
+  <div class="wrap">
+    <h2 class="h2">Rotina</h2>
+    <div class="tl-wrap"><ol class="tl" id="tl1"></ol><ol class="tl" id="tl2"></ol></div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="wrap">
+    <div>
+      <h2 class="h2">Acompanhe tudo pelo app</h2>
+      <p class="lead">Receba atualizações diárias sobre o dia do seu cão. Transparência total para a sua tranquilidade.</p>
+      <ul>
+        <li><span><svg class="i"><use href="#i-camera"/></svg></span>Fotos diárias das atividades</li>
+        <li><span><svg class="i"><use href="#i-video"/></svg></span>Vídeos dos melhores momentos</li>
+        <li><span><svg class="i"><use href="#i-file"/></svg></span>Relatórios de comportamento</li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="phone"><div class="scr">
+        <div class="scr-top"><small>Hoje, terça-feira</small><b>O dia do Thor</b></div>
+        <div class="feed">
+          <div class="post"><img src="img/gal-1.webp" alt="" style="object-position:50% 75%"><div class="meta"><span>Foto com a turma no pátio</span><span>10:42</span></div></div>
+          <div class="post"><div class="vid"><img src="img/gal-2.webp" alt=""></div><div class="meta"><span>Banho de piscina · 0:24</span><span>14:15</span></div></div>
+          <div class="post rep"><b>Relatório do dia</b>
+            <div class="bar">Energia<i style="--v:85%"></i></div>
+            <div class="bar">Socialização<i style="--v:70%"></i></div>
+            <div class="bar">Alimentação<i style="--v:100%"></i></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="notif"><span><svg class="i"><use href="#i-bell"/></svg></span><div><b>Nova foto do Thor!</b><br>Ele está brincando agora</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="depo" id="depoimentos">
+  <div class="wrap">
+    <h2 class="h2">Depoimentos</h2>
+    <!-- Para adicionar depoimentos reais: copie um <div class="slide"> -->
+    <div class="car" data-car>
+      <button class="arrow prev" aria-label="Depoimento anterior"><svg class="i"><use href="#i-left"/></svg></button>
+      <div class="track" tabindex="0" aria-label="Depoimentos de tutores">
+        <div class="slide">
+          <figure class="quote">
+            <div class="stars" aria-label="5 de 5 estrelas"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div>
+            <blockquote>Deixar o Thor na Habitare foi a melhor decisão que tomei. Ele chegou em casa feliz, limpinho e ainda fez amigos novos. Nunca vi ele tão animado depois de um dia fora!</blockquote>
+            <figcaption><svg class="i"><use href="#i-user"/></svg><div>Ana Paula L.<small>Tutora do Thor</small></div></figcaption>
+          </figure>
+        </div>
+        <!-- depoimentos fictícios (protótipo) — trocar por depoimentos reais antes de publicar -->
+        <div class="slide">
+          <figure class="quote">
+            <div class="stars" aria-label="5 de 5 estrelas"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div>
+            <blockquote>Viajo bastante a trabalho e a Mel sempre ficava estressada em outros hotéis. Na Habitare ela volta tranquila, e eu recebo fotos e notícias todos os dias. Fico muito mais em paz.</blockquote>
+            <figcaption><svg class="i"><use href="#i-user"/></svg><div>Ricardo M.<small>Tutor da Mel</small></div></figcaption>
+          </figure>
+        </div>
+        <div class="slide">
+          <figure class="quote">
+            <div class="stars" aria-label="5 de 5 estrelas"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div>
+            <blockquote>O Bob ama o daycare! Ele gasta energia, brinca com os amigos e chega em casa cansadinho e feliz. A equipe é super atenciosa e cuidadosa.</blockquote>
+            <figcaption><svg class="i"><use href="#i-user"/></svg><div>Juliana S.<small>Tutora do Bob</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+      <button class="arrow next" aria-label="Próximo depoimento"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<section class="precos" id="precos">
+  <div class="wrap">
+    <h2 class="h2">Preços</h2>
+    <h3 class="cat"><span><svg class="i"><use href="#i-moon"/></svg></span>Hotel</h3>
+    <ul class="plans hotel" id="hotel"></ul>
+    <h3 class="cat"><span><svg class="i"><use href="#i-sun"/></svg></span>Daycare</h3>
+    <ul class="plans day" id="day"></ul>
+    <div class="cta">
+      <p>Ainda em dúvida? O primeiro dia é por nossa conta.</p>
+      <a class="btn alt js-zap" data-msg="Olá! Vi os preços no site e quero agendar o dia gratuito do meu cão 🐶" href="#">Agendar meu dia gratuito</a>
+    </div>
+  </div>
+</section>
+
+<section class="fim">
+  <div class="wrap grid">
+    <div class="faq" id="duvidas">
+      <h2 class="h2">Dúvidas frequentes</h2>
+      <div class="car" data-car>
+        <button class="arrow prev" aria-label="Pergunta anterior"><svg class="i"><use href="#i-left"/></svg></button>
+        <div class="track" tabindex="0" aria-label="Dúvidas frequentes" id="faq"></div>
+        <button class="arrow next" aria-label="Próxima pergunta"><svg class="i"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="dots"></div>
+    </div>
+    <div class="contatos" id="contatos">
+      <h2 class="h2">Contatos</h2>
+      <ul>
+        <li><a class="js-zap" data-msg="Olá! Vim pelo site da Habitare 🐾" href="#"><svg class="i"><use href="#i-zap"/></svg><span>(27) 999986-3235</span></a></li>
+        <li><a href="https://www.instagram.com/_habitarepetclub/" target="_blank" rel="noopener"><svg class="i"><use href="#i-at"/></svg><span>_habitarepetclub</span></a></li>
+        <li><a href="mailto:habitarepetclub@gmail.com"><svg class="i"><use href="#i-mail"/></svg><span>habitarepetclub@gmail.com</span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Rua+Margarida,+Castanheiras,+Vila+Velha+-+ES" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg><span>Rua Margarida, Castanheiras, Vila Velha - ES</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="wrap">
+    <a class="tour-card" id="tour-link" href="#" target="_blank" rel="noopener">
+      <img src="img/tour.webp" alt="Fachada da Habitare Pet Club Hotel" loading="lazy">
+      <div>
+        <div class="ico360"><svg class="i"><use href="#i-360"/></svg></div>
+        <h2>Faça um tour virtual</h2>
+        <p>Conheça cada cantinho da Habitare sem sair de casa: áreas de brincadeira, descanso e hospedagem.</p>
+        <span class="btn alt">Começar o tour</span>
+      </div>
+    </a>
+  </div>
+  <footer>
+    <img src="img/logo.png" alt="Habitare Pet Club Hotel" loading="lazy">
+    <span>© <span id="ano">2026</span> Habitare Pet Club Hotel</span>
+  </footer>
+</section>
+</main>
+
+<a class="zap js-zap" id="zap" data-msg="Olá! Vim pelo site da Habitare 🐾" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="i"><use href="#i-zap"/></svg></a>
+
+<script>
+{
+/* ====== CONFIGURAÇÕES — edite aqui ====== */
+const TOUR_VIRTUAL = ''; // colar aqui o link do tour virtual
+const WHATSAPP = '55279999863235'; // conferir o número: no protótipo está (27) 999986-3235
+
+const ROTINA = [
+  ['7-9h','door','Chegada e recepção','O pet é recebido com carinho pela equipe e passa por uma avaliação rápida antes de entrar no grupo.'],
+  ['9-11h','dog','Atividade livre e socialização','Brincadeiras em grupo no espaço externo. Os cães correm, exploram e fazem amizades sob supervisão constante.'],
+  ['11-12h','star','Atividade dirigida','Jogos de estimulação cognitiva e atividades lúdicas para manter a mente ativa e o comportamento equilibrado.'],
+  /* ↓ textos provisórios — trocar pelos definitivos */
+  ['12-13h','bowl','Hora da refeição','Cada pet recebe a própria ração, na quantidade e no horário combinados com o tutor, com água fresca o dia todo.'],
+  ['13-14h','moon','Descanso e soneca','Depois do almoço, um momento de calma em caminhas confortáveis para recarregar as energias.'],
+  ['14-16h','paw','Tarde de brincadeiras','Mais tempo ao ar livre com brinquedos, bolinhas e circuitos, sempre respeitando o ritmo de cada cão.'],
+  ['16-17h','spray','Higiene e cuidados','Limpeza das patinhas, escovação dos pelos e uma conferida geral para ele voltar para casa cheirosinho.'],
+  ['17-19h','heart','Retorno para casa','Hora do reencontro! Contamos para o tutor como foi o dia e entregamos o pet feliz e cansadinho.']
+];
+const HOTEL = [
+  {nome:'Diária avulsa', preco:'60', un:'dia'},
+  {nome:'A partir de 3 diárias', preco:'52', un:'dia', best:true}
+];
+const DAYCARE = [
+  {nome:'1x por semana', preco:'250', un:'mês'},
+  {nome:'2x por semana', preco:'420', un:'mês'},
+  {nome:'3x por semana', preco:'650', un:'mês', best:true},
+  {nome:'4x por semana', preco:'800', un:'mês'},
+  {nome:'5x por semana', preco:'950', un:'mês'}
+];
+const FAQ = [
+  ['Meu cachorro não se dá bem com outros cachorros, mesmo assim posso levá-lo para a creche?','Sim! Antes de tudo, fazemos uma avaliação comportamental para entender as necessidades do seu pet. A adaptação é feita com calma e sempre respeitando o tempo e o bem-estar de cada cachorro.'],
+  /* ↓ perguntas de exemplo — conferir as respostas com a Habitare */
+  ['Como funciona o dia gratuito?','É um dia para o seu cão conhecer o espaço, a equipe e os novos amigos, sem compromisso. É só chamar a gente no WhatsApp para agendar.'],
+  ['Quais documentos preciso levar?','A carteirinha de vacinação do seu pet atualizada. Na chegada, a equipe confirma tudo com você.'],
+  ['Posso levar a ração do meu cão?','Pode e é o ideal! Assim ele mantém a mesma alimentação de casa. Envie as porções separadas por refeição.']
+];
+/* ======================================== */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zap=msg=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+
+/* rotina (accordion) */
+const rot=ROTINA.map(([h,ic,t,d],k)=>`<li class="reveal">
+  <span class="h">${esc(h)}</span><span class="ic">${ico(ic)}</span>
+  <div class="t">${d
+    ?`<h3><button aria-expanded="false" aria-controls="r${k}"><span>${esc(t)}</span>${ico('down')}</button></h3><div class="d closed" id="r${k}"><p>${esc(d)}</p></div>`
+    :`<h3>${esc(t)}</h3>`}</div></li>`);
+const half=Math.ceil(rot.length/2);
+$('#tl1').innerHTML=rot.slice(0,half).join('');$('#tl2').innerHTML=rot.slice(half).join('');
+$$('.tl button').forEach(b=>b.addEventListener('click',()=>{
+  const open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',!open);
+  $('#'+b.getAttribute('aria-controls')).classList.toggle('closed',open);
+}));
+
+/* preços */
+const plan=(p,tipo)=>`<li><a class="plan${p.best?' best':''}" href="${zap(`Olá! Tenho interesse no ${tipo} — ${p.nome} (R$${p.preco}/${p.un}).`)}" target="_blank" rel="noopener">
+  ${p.best?`<span class="badge">${ico('spark')} Melhor valor</span>`:''}
+  <small>${esc(p.nome)}</small><strong>R$${esc(p.preco)}/<em>${esc(p.un)}</em></strong></a></li>`;
+$('#hotel').innerHTML=HOTEL.map(p=>plan(p,'Hotel')).join('');
+$('#day').innerHTML=DAYCARE.map(p=>plan(p,'Daycare')).join('');
+
+/* faq */
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<div class="slide"><div class="qa"><h3>${esc(q)}</h3><p>${esc(a)}</p></div></div>`).join('');
+
+/* links de WhatsApp */
+if(TOUR_VIRTUAL) $('#tour-link').href=TOUR_VIRTUAL; else $('#tour-link').addEventListener('click',e=>e.preventDefault());
+$$('.js-zap').forEach(a=>{a.href=zap(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+
+/* setas */
+const seta='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="currentColor"/><path d="M23 17l9 9-9 9" fill="none" stroke="var(--ch)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.arrow').forEach(b=>b.innerHTML=seta);
+
+/* carrosséis */
+$$('[data-car]').forEach(car=>{
+  const track=$('.track',car), slides=$$('.slide',track), dots=car.nextElementSibling;
+  const prev=$('.prev',car), next=$('.next',car);
+  if(slides.length<2){car.classList.add('solo');return}
+  const step=()=>slides[1].offsetLeft-slides[0].offsetLeft||track.clientWidth;
+  const max=()=>Math.max(0,slides.length-Math.round((track.clientWidth+1)/step()));
+  const cur=()=>Math.min(max(),Math.round(track.scrollLeft/step()));
+  const go=k=>{const m=max();k=k>m?0:k<0?m:k;track.scrollTo({left:k*step()})};
+  const upd=()=>{const c=cur();$$('button',dots).forEach((d,k)=>d.classList.toggle('on',k===c))};
+  const build=()=>{
+    dots.innerHTML=Array.from({length:max()+1},(_,k)=>`<button aria-label="Ir para a posição ${k+1}"></button>`).join('');
+    $$('button',dots).forEach((d,k)=>d.addEventListener('click',()=>go(k)));upd();
+  };
+  build();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(build,150)});
+  prev.addEventListener('click',()=>go(cur()-1));
+  next.addEventListener('click',()=>go(cur()+1));
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+  let t;track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)},{passive:true});
+  upd();
+});
+
+/* header e botão do WhatsApp ao rolar */
+const top=$('#top'), zapBtn=$('#zap'), hero=$('#inicio');
+const onScroll=()=>{
+  top.classList.toggle('solid',scrollY>40);
+  zapBtn.classList.toggle('solid',scrollY>hero.offsetHeight-200);
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* menu mobile */
+const burger=$('#burger');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.body.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* link ativo no menu */
+const links=$$('#nav a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{const s=$(l.getAttribute('href'));if(s)spy.observe(s)});
+
+/* animação da rotina */
+const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{threshold:.3});
+$$('.tl li').forEach((li,k)=>{li.style.transitionDelay=k*70+'ms';rev.observe(li)});
+
+$('#ano').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
